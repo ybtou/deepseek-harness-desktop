@@ -1,10 +1,11 @@
 import semver from 'semver'
 
 export const MIN_SUPPORTED_CORE_VERSION = __DSH_MINIMUM_VERSION__
+export const SUPPORTED_CORE_SERIES: ReadonlyArray<readonly [number, number]> = [[0, 3], [0, 4]]
 
 const minimum = semver.parse(MIN_SUPPORTED_CORE_VERSION)
 
-export const MIN_SUPPORTED_CORE_SERIES = minimum === null ? '' : `${minimum.major}.${minimum.minor}`
+export const MIN_SUPPORTED_CORE_SERIES = SUPPORTED_CORE_SERIES.map(([major, minor]) => `${major}.${minor}.x`).join(', ')
 
 export function normalizeVersion(version: string): string {
   let value = version
@@ -27,7 +28,6 @@ export function compareVersions(a: string, b: string): number {
 export function isCoreUnsupported(version: string): boolean {
   const parsed = semver.parse(normalizeVersion(version))
   return parsed === null || minimum === null
-    || parsed.major !== minimum.major
-    || parsed.minor !== minimum.minor
+    || !SUPPORTED_CORE_SERIES.some(([major, minor]) => parsed.major === major && parsed.minor === minor)
     || semver.lt(parsed, minimum)
 }

@@ -20,14 +20,19 @@ describe('核心版本兼容范围', () => {
     `${next}-alpha.1`,
     `dsh-${next}-rc.1-41234040595`,
     next,
-  ])('接受清单基线及同系列后续版本：%s', (version) => {
+    // 0.4 系列与 0.3 一样受支持（issue #1838）。
+    '0.4.0-rc.1',
+    '0.4.0',
+    'dsh-0.4.0-rc.1-123',
+    '0.4.1',
+  ])('接受清单基线与支持系列内的版本：%s', (version) => {
     expect(isCoreUnsupported(version)).toBe(false)
   })
 
   it.each([
     '0.2.3',
     `${stable}-0`,
-    `${minimum.major}.${minimum.minor + 1}.0`,
+    '0.5.0',
     `${minimum.major + 1}.${minimum.minor}.0`,
     '',
     'invalid',
