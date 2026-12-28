@@ -87,7 +87,11 @@
         "id": "dsh-taiwind",
         "spec": "dsh-taiwind",
         "name": "DSH Tailwind",
-        "repo": "https://github.com/hairyf/dsh-taiwind"
+        "repo": "https://github.com/hairyf/dsh-taiwind",
+        // 随包 0.5.x 仅支持 0.4.0-rc.1 起的 0.4 系列：其他核心跳过该内置插件，而不是启动时报不兼容。
+        "version": [
+          { "version": "^0.5.0", "dsh": ">=0.4.0-rc.1 <0.5.0" }
+        ]
       },
       {
         "id": "dsh-tauri",
@@ -105,7 +109,11 @@
         "id": "dsh-unified-provider",
         "spec": "dsh-unified-provider@latest",
         "name": "DSH Unified Provider",
-        "repo": "https://github.com/undsh/dsh-unified-provider"
+        "repo": "https://github.com/undsh/dsh-unified-provider",
+        // 随包 0.2.x 仅支持 0.4.0-rc.1 起的 0.4 系列：其他核心跳过该内置插件，而不是启动时报不兼容。
+        "version": [
+          { "version": "^0.2.0", "dsh": "^0.4.0-rc.1" }
+        ]
       },
       {
         "id": "dsh-tauri-archive",

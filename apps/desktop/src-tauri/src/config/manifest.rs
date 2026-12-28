@@ -894,4 +894,28 @@ mod tests {
             base.join("$resourcesfoo/dsh")
         );
     }
+
+    #[test]
+    fn bundled_third_party_plugins_declare_their_supported_core_series() {
+        let manifest = parse(BUNDLED_MANIFEST).expect("bundled manifest parses");
+        for id in ["dsh-taiwind", "dsh-unified-provider"] {
+            let entry = manifest
+                .plugins
+                .built_in
+                .iter()
+                .find(|entry| entry.id == id)
+                .unwrap_or_else(|| panic!("built-in entry {id} missing"));
+            let version = entry
+                .version
+                .as_ref()
+                .unwrap_or_else(|| panic!("{id} must declare its core version matrix"));
+            for core in ["0.4.0-rc.1", "0.4.0", "0.4.1"] {
+                assert!(!version.unsupported_on(Some(core)), "{id} on {core}");
+            }
+            // 0.3 与 0.4.0-alpha.3 都不满足随包插件的 engines.dsh：应被跳过而不是阻塞启动。
+            for core in ["0.3.0-rc.5", "0.4.0-alpha.3", "0.5.0"] {
+                assert!(version.unsupported_on(Some(core)), "{id} on {core}");
+            }
+        }
+    }
 }
