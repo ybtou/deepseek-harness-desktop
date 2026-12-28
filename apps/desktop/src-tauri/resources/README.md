@@ -2,7 +2,7 @@
 
 This directory is bundled into the installer as `resources/**`.
 
-The desktop supports the 0.3 core series, starting at `0.3.0-rc.1`.
+The desktop supports the 0.3 and 0.4 core series, starting at `0.3.0-rc.1`.
 Offline bundles select the newest compatible, non-draft, non-preview release
 with uploaded, SHA-256-verifiable asar assets for all supported desktop targets.
 RC tags are accepted unless GitHub marks the release as a prerelease.

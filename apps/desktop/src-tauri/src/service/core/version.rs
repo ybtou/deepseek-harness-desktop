@@ -19,7 +19,7 @@ use super::legacy::preserve_directory_core;
 use super::local::{find_user_dsh_bin, local_core};
 use super::source::{
     CoreSource, HarnessCore, active_is_bundled, active_source, core_supports_bundled_plugins,
-    ensure_app_core_supported,
+    ensure_app_core_supported, supported_core_series,
 };
 
 /// 随包内核的行 id：面板据此置顶并标记「本地」，[`set_active`] 据此切回随包内核。
@@ -687,8 +687,9 @@ pub async fn set_active(app_handle: &AppHandle, id: &str) -> Result<HarnessCore,
         let baseline = config::manifest::minimum_dsh_version(app_handle);
         if !core_supports_bundled_plugins(&core.version, baseline.as_deref()) {
             return Err(format!(
-                "CORE_LOCAL_UNSUPPORTED: local dsh {} is outside the supported 0.3 series; install a supported version with npm or select an asar core in Settings > Core",
+                "CORE_LOCAL_UNSUPPORTED: local dsh {} is outside the supported core series ({}); install a supported version with npm or select an asar core in Settings > Core",
                 core.version,
+                supported_core_series(),
             ));
         }
         stop_harness_for_core_switch(app_handle).await?;

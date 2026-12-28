@@ -20,6 +20,7 @@ pub use source::{
 pub(crate) use source::{
     app_core_meets_baseline, app_core_version, core_supports_bundled_plugins,
     ensure_app_core_supported, installed_core_version, recorded_core_identity,
+    supported_core_series,
 };
 pub(crate) use version::switch_format_to;
 pub use version::{download_version, install_version, list, remove_version, set_active};

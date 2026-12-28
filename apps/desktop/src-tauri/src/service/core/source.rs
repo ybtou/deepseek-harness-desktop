@@ -77,18 +77,30 @@ pub struct HarnessCore {
 /// 基线告警只发一次：`active_source` 在启动、核心列表与插件操作中反复调用。
 static UNSUPPORTED_LOCAL_WARNED: OnceLock<()> = OnceLock::new();
 
-/// 随包插件支持的核心系列：0.3.x，下限跟随随包清单的 engines.dsh.minimum。
+/// 随包插件支持的核心系列（`major.minor`）：0.3 与 0.4；下限跟随随包清单的
+/// engines.dsh.minimum。
 ///
-/// 只认系列（major.minor）与下限，不钉 patch：原先的 `patch == 2` 会在 0.2.3
-/// 发布后把最新正式版整段挡在核心列表之外（issue #1611）。
+/// 只认系列与下限，不钉 patch：原先的 `patch == 2` 会在 0.2.3 发布后把最新
+/// 正式版整段挡在核心列表之外（issue #1611）。0.4 系列不再整段拒绝：核心会
+/// 按各插件自己的 engines.dsh 逐项校验，桌面端只拦跨代版本（issue #1838）。
+const SUPPORTED_CORE_SERIES: &[(u64, u64)] = &[(0, 3), (0, 4)];
+
+/// 面向用户的受支持系列描述（如 `0.3.x, 0.4.x`），与 [`SUPPORTED_CORE_SERIES`] 同源。
+pub(crate) fn supported_core_series() -> String {
+    SUPPORTED_CORE_SERIES
+        .iter()
+        .map(|(major, minor)| format!("{major}.{minor}.x"))
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
 pub(crate) fn core_supports_bundled_plugins(version: &str, baseline: Option<&str>) -> bool {
     let Ok(actual) = semver::Version::parse(version) else {
         return false;
     };
     let series_floor = config::manifest::minimum_dsh_version_bundled()
         .and_then(|minimum| semver::Version::parse(&minimum).ok());
-    actual.major == 0
-        && actual.minor == 3
+    SUPPORTED_CORE_SERIES.contains(&(actual.major, actual.minor))
         && series_floor.is_some_and(|minimum| actual >= minimum)
         && baseline
             .and_then(|baseline| semver::Version::parse(baseline).ok())
@@ -115,8 +127,9 @@ pub(crate) fn ensure_app_core_supported(
     let version = app_core_version(core_dir, tag);
     if !core_supports_bundled_plugins(version.as_deref().unwrap_or_default(), baseline) {
         return Err(format!(
-            "CORE_APP_UNSUPPORTED: app dsh {} is outside the supported 0.3 core series (minimum {}); {}",
+            "CORE_APP_UNSUPPORTED: app dsh {} is outside the supported core series ({}; minimum {}); {}",
             version.as_deref().unwrap_or_default(),
+            supported_core_series(),
             baseline.unwrap_or_default(),
             repair_hint(core_dir, version.as_deref(), baseline),
         ));
@@ -143,8 +156,9 @@ fn warn_unsupported_local_core(version: &str, baseline: Option<&str>) {
         return;
     }
     log::warn!(
-        "CORE_LOCAL_UNSUPPORTED: local dsh {} is outside the supported 0.3 core series (minimum {}); using the bundled core instead (issue #596)",
+        "CORE_LOCAL_UNSUPPORTED: local dsh {} is outside the supported core series ({}; minimum {}); using the bundled core instead (issue #596)",
         version,
+        supported_core_series(),
         baseline.unwrap_or("<unset>"),
     );
 }
@@ -314,6 +328,10 @@ mod tests {
             format!("{stable}+build.1"),
             next.clone(),
             format!("{next}+build.1"),
+            // 0.4 系列与 0.3 一样受支持（issue #1838）。
+            "0.4.0-rc.1".to_string(),
+            "0.4.0".to_string(),
+            "0.4.1".to_string(),
         ] {
             assert!(core_supports_bundled_plugins(&version, None), "{version}");
         }
@@ -324,12 +342,17 @@ mod tests {
             "0.3.0-alpha.1".to_string(),
             format!("{}.{}.0", parsed.major, parsed.minor.saturating_sub(1)),
             format!("{}.{}.0", parsed.major + 1, parsed.minor),
+            "0.5.0".to_string(),
             "1.0.0".to_string(),
         ] {
             assert!(!core_supports_bundled_plugins(&version, None), "{version}");
         }
         assert!(!core_supports_bundled_plugins(&minimum, Some(&next)));
         assert!(core_supports_bundled_plugins(&stable, Some(&minimum)));
+        // baseline 抬高到 0.4 后，低于它的同系列版本仍被拒绝。
+        assert!(!core_supports_bundled_plugins("0.4.0-alpha.1", Some("0.4.0-rc.1")));
+        assert!(core_supports_bundled_plugins("0.4.0-rc.1", Some("0.4.0-rc.1")));
+        assert_eq!(supported_core_series(), "0.3.x, 0.4.x");
     }
 
     #[test]
