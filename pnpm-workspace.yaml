@@ -103,6 +103,7 @@ minimumReleaseAgeExclude:
   - '@deepseek-ai/dsh-error@0.3.0-rc.1'
   - '@deepseek-ai/dsh-fs-exec-host@0.3.0-rc.1'
   - dsh-unified-provider@0.2.0
+  - dsh-h3@0.5.0
 
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 525600
