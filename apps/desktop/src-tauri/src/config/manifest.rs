@@ -912,11 +912,19 @@ mod tests {
             for core in ["0.4.0-rc.1", "0.4.0", "0.4.1", "0.4.1-alpha.1"] {
                 assert!(!version.unsupported_on(Some(core)), "{id} on {core}");
             }
-            // 0.3、0.4.0-alpha.3 与 0.5.x 都不满足随包插件的 engines.dsh：应被跳过而不是阻塞启动。
+            // 0.3、0.4.0-alpha.3 与 0.5.0 都不满足随包插件的 engines.dsh：应被跳过而不是阻塞启动。
             // 桌面端门禁本身已接受 0.5.x（见 source.rs），这里只校验插件矩阵不放行。
-            for core in ["0.3.0-rc.5", "0.4.0-alpha.3", "0.5.0-rc.1", "0.5.0"] {
+            for core in ["0.3.0-rc.5", "0.4.0-alpha.3", "0.5.0"] {
                 assert!(version.unsupported_on(Some(core)), "{id} on {core}");
             }
+            // 0.5.0 的预发布版小于 0.5.0：taiwind 声明的上界 <0.5.0 在 includePrerelease
+            // 语义下仍命中它们；unified-provider 的 ^0.4.0-rc.1 上界是 0.5.0-0，不命中。
+            let prerelease_supported = id == "dsh-taiwind";
+            assert_eq!(
+                !version.unsupported_on(Some("0.5.0-rc.1")),
+                prerelease_supported,
+                "{id} on 0.5.0-rc.1"
+            );
         }
     }
 }
