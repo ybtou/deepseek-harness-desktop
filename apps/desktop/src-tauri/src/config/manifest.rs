@@ -909,11 +909,12 @@ mod tests {
                 .version
                 .as_ref()
                 .unwrap_or_else(|| panic!("{id} must declare its core version matrix"));
-            for core in ["0.4.0-rc.1", "0.4.0", "0.4.1"] {
+            for core in ["0.4.0-rc.1", "0.4.0", "0.4.1", "0.4.1-alpha.1"] {
                 assert!(!version.unsupported_on(Some(core)), "{id} on {core}");
             }
-            // 0.3 与 0.4.0-alpha.3 都不满足随包插件的 engines.dsh：应被跳过而不是阻塞启动。
-            for core in ["0.3.0-rc.5", "0.4.0-alpha.3", "0.5.0"] {
+            // 0.3、0.4.0-alpha.3 与 0.5.x 都不满足随包插件的 engines.dsh：应被跳过而不是阻塞启动。
+            // 桌面端门禁本身已接受 0.5.x（见 source.rs），这里只校验插件矩阵不放行。
+            for core in ["0.3.0-rc.5", "0.4.0-alpha.3", "0.5.0-rc.1", "0.5.0"] {
                 assert!(version.unsupported_on(Some(core)), "{id} on {core}");
             }
         }

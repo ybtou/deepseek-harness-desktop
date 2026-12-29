@@ -20,11 +20,17 @@ describe('核心版本兼容范围', () => {
     `${next}-alpha.1`,
     `dsh-${next}-rc.1-41234040595`,
     next,
-    // 0.4 系列与 0.3 一样受支持（issue #1838）。
+    // 0.4 / 0.5 系列与 0.3 一样受支持（issue #1838）。
     '0.4.0-rc.1',
     '0.4.0',
     'dsh-0.4.0-rc.1-123',
     '0.4.1',
+    '0.4.1-alpha.1',
+    'dsh-0.4.1-alpha.1-123',
+    '0.5.0-rc.1',
+    '0.5.0',
+    'dsh-0.5.0-1',
+    '0.5.1',
   ])('接受清单基线与支持系列内的版本：%s', (version) => {
     expect(isCoreUnsupported(version)).toBe(false)
   })
@@ -32,7 +38,7 @@ describe('核心版本兼容范围', () => {
   it.each([
     '0.2.3',
     `${stable}-0`,
-    '0.5.0',
+    '0.6.0',
     `${minimum.major + 1}.${minimum.minor}.0`,
     '',
     'invalid',

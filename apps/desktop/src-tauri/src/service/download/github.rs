@@ -872,7 +872,7 @@ mod tests {
     fn atom_rejects_out_of_series_releases() {
         let feed = concat!(
             "<feed>",
-            r#"<entry><link href="/x/releases/tag/dsh-0.5.0-123"/></entry>"#,
+            r#"<entry><link href="/x/releases/tag/dsh-0.6.0-123"/></entry>"#,
             r#"<entry><link href="/x/releases/tag/dsh-0.3.0-alpha.0-123"/></entry>"#,
             r#"<entry><link href="/x/releases/tag/dsh-0.2.3-123"/></entry>"#,
             r#"<entry><link href="/x/releases/tag/dsh-0.3.0-rc.1-41838008646"/></entry>"#,
@@ -917,6 +917,11 @@ mod tests {
             "dsh-0.4.0-123".to_string(),
             "dsh-0.4.1-123".to_string(),
             "src-0.4.0+build.1".to_string(),
+            // 0.5 系列受支持。
+            "dsh-0.5.0-rc.1-123".to_string(),
+            "dsh-0.5.0-123".to_string(),
+            "dsh-0.5.1-123".to_string(),
+            "src-0.5.0+build.1".to_string(),
         ] {
             assert!(supported_release_tag(&tag), "{tag}");
         }
@@ -925,7 +930,7 @@ mod tests {
             "dsh-0.3.0-alpha.0-123",
             "dsh-0.3.0-alpha.1-123",
             "dsh-0.3.0-alpha.2-45029022450",
-            "dsh-0.5.0-123",
+            "dsh-0.6.0-123",
             "dsh-1.0.0-123",
             "invalid",
         ] {
@@ -942,7 +947,7 @@ mod tests {
             "dsh-0.2.3-123",
             "dsh-0.3.0-alpha.0-123",
             "dsh-0.3.0-alpha.1-123",
-            "dsh-0.5.0-123",
+            "dsh-0.6.0-123",
             "invalid",
         ] {
             let error = fetch_dsh_pkg_asset(app.handle(), tag, None).await.unwrap_err();
@@ -1128,7 +1133,7 @@ mod tests {
     #[test]
     fn release_page_parser_filters_series_preserves_labels_and_deduplicates_links() {
         let html = concat!(
-            r#"<a href="/x/releases/tag/dsh-0.5.0-1">Release</a>"#,
+            r#"<a href="/x/releases/tag/dsh-0.6.0-1">Release</a>"#,
             r#"<a href="/x/releases/tag/dsh-0.3.0-alpha.2-1">Pre-release</a>"#,
             r#"<a href="/x/releases/tag/dsh-0.3.0-alpha.0-1">Release</a>"#,
             r#"<a href="/x/releases/tag/dsh-0.3.0-rc.1-2">Release</a>"#,
@@ -1149,7 +1154,7 @@ mod tests {
     #[test]
     fn non_preview_selection_skips_unsupported_tags_and_preview_labels() {
         let releases = [
-            ("dsh-0.5.0-123", false),
+            ("dsh-0.6.0-123", false),
             ("dsh-0.3.1-alpha.2-45029022450", false),
             ("dsh-0.3.0-alpha.0-123", false),
             ("dsh-0.3.0-alpha.3-123", false),
