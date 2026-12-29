@@ -5,6 +5,8 @@ pub type Window<R = tauri_runtime_electron::ElectronRuntime> = tauri::Window<R>;
 
 pub(crate) static EXIT_REQUESTED: std::sync::atomic::AtomicBool =
     std::sync::atomic::AtomicBool::new(false);
+pub(crate) static APP_EXITING: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
 
 mod bridge;
 mod config;
@@ -44,6 +46,7 @@ fn declare_taskbar_identity(context: &tauri::Context<tauri_runtime_electron::Ele
 }
 
 pub fn run() -> Result<(), String> {
+    desktop::ui_exit::apply_recovery_startup_delay();
     let started = std::time::Instant::now();
     #[cfg(unix)]
     if let Err(error) = std::env::current_exe()
@@ -113,6 +116,7 @@ pub fn run() -> Result<(), String> {
             // 正常退出请求发生在窗口销毁之前；此时把内存里的窗口几何落盘一次，
             // 避免 Windows 最后一个移动/缩放事件尚未写入就退出而丢失尺寸。
             tauri::RunEvent::ExitRequested { code, .. } => {
+                APP_EXITING.store(true, std::sync::atomic::Ordering::SeqCst);
                 if code.is_some() {
                     EXIT_REQUESTED.store(true, std::sync::atomic::Ordering::SeqCst);
                 }
@@ -143,16 +147,30 @@ pub fn run() -> Result<(), String> {
                     setting.auto_update,
                     pending_installer
                 );
-                if setting.installed
-                    && service::workflow::should_stop_on_exit(
-                        EXIT_REQUESTED.load(std::sync::atomic::Ordering::SeqCst),
-                        pending_installer,
-                    )
-                {
+                let stop_on_exit = service::workflow::should_stop_on_exit(
+                    EXIT_REQUESTED.load(std::sync::atomic::Ordering::SeqCst),
+                    pending_installer,
+                );
+                let runtime_diagnostics = tauri_runtime_electron::last_exit_diagnostics();
+                let exit_facts = desktop::ui_exit::ExitFacts {
+                    installed: setting.installed,
+                    pending_installer,
+                    exit_requested: EXIT_REQUESTED.load(std::sync::atomic::Ordering::SeqCst),
+                    app_exiting: APP_EXITING.load(std::sync::atomic::Ordering::SeqCst),
+                    stop_on_exit,
+                    uptime: started.elapsed(),
+                };
+                desktop::ui_exit::log_exit_diagnostics(&exit_facts, runtime_diagnostics.as_ref());
+                if setting.installed && stop_on_exit {
                     service::workflow::stop_on_exit(app_handle);
                 } else if setting.installed {
                     log::warn!(
                         "RUN_EVENT_EXIT: keeping detached Harness process alive after unexpected UI exit"
+                    );
+                    desktop::ui_exit::maybe_recover_ui(
+                        app_handle,
+                        &exit_facts,
+                        runtime_diagnostics.as_ref(),
                     );
                 }
                 // 已下载但用户没在应用内安装过更新 → 退出后自动打开安装器：

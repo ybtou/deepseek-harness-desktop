@@ -7,11 +7,13 @@ pub(crate) mod hidden_console;
 #[cfg(unix)]
 pub mod login_path;
 pub mod payload;
+pub mod renderer_recovery;
 pub mod session_key;
 #[cfg(all(windows, any(not(debug_assertions), test)))]
 pub(crate) mod single_instance;
 pub mod shell;
 pub mod startup;
+pub mod ui_exit;
 pub mod window;
 pub mod window_effects;
 pub mod zoom;
