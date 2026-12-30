@@ -21,7 +21,7 @@
   <a href="https://github.com/dsh-tauri/deepseek-harness-desktop/releases">
     <img src="https://img.shields.io/github/v/release/dsh-tauri/deepseek-harness-desktop?&label=Release&color=4D6BFE" alt="Release" />
   </a>
-  <img src="https://img.shields.io/badge/DSH-%3E%3D0.3.0--rc.1-4d6bfe" alt="Recommended DSH 0.3.0-rc.1"  />
+  <img src="https://img.shields.io/badge/DSH-%3E%3D0.4.0--rc.1-4d6bfe" alt="최소 DSH 0.4.0-rc.1"  />
   <img src="https://img.shields.io/github/license/dsh-tauri/deepseek-harness-desktop" alt="MIT License" />
   <br>
   <img src="https://img.shields.io/github/downloads/dsh-tauri/deepseek-harness-desktop/total?&label=downloads&color=4D6BFE" alt="Downloads" />
@@ -88,7 +88,7 @@
 | [DSH Market](https://github.com/dsh-market/dsh-market) | 커뮤니티 플러그인 마켓 | 선택 |
 | [DSH GenUI](https://github.com/omdsh-dev/dsh-genui) | 응답 안에 레이아웃, 차트, 양식 등 상호작용 UI 렌더링 | 선택 |
 | [DSH Context](https://github.com/bowenliang123/dsh-context) | 컨텍스트 시각화 및 관리 | 선택 |
-| [Billion Context](https://github.com/ranxianglei/billion-context) | 컨텍스트 압축과 기록 복원 | 선택 |
+| [DSH Free Search](https://github.com/DDDMUC/dsh-free-search) | DeepSeek Harness용 무료 웹 검색: 기본 제공 39개 엔진(무키 21개 + 키 기반 18개), 자동 라우팅 및 실패 시 폴백, 이미지/학술 검색, 웹 설정 UI, 독립 실행형 MCP 서버를 제공합니다. | 추천, 미선택 |
 
 프리셋은 내장 플러그인 수에 포함되지 않으며, 사용 가능한 버전은 매니페스트에 선언된 코어 호환 범위를 따릅니다. 기본 프로필은 공식 플러그인 마켓과 기본 인덱스를 활성화합니다. 프리셋 추가나 업데이트는 [Issues](https://github.com/dsh-tauri/deepseek-harness-desktop/issues)를 통해 요청하세요.
 
@@ -138,7 +138,7 @@ Windows에서 시작에 실패하면 네이티브 대화 상자에 원인 오류
 
 | 현재 기준 | 버전 |
 | --- | --- |
-| 지원하는 최소 코어 | `0.3.0-rc.1`; 0.3 계열만 지원하며 모든 플러그인의 호환성을 보장하지는 않음 |
+| 지원하는 최소 코어 | `0.4.0-rc.1`; 0.4 계열만 지원하며 모든 플러그인의 호환성을 보장하지는 않음 |
 
 고정된 "권장 코어"는 더 이상 선언하지 않으며, 오프라인 번들은 [deepseek-harness-pkg](https://github.com/dsh-tauri/deepseek-harness-pkg)의 최신 호환 안정 릴리스를 사용합니다. 이전 코어는 더 이상 지원하지 않습니다. 과거의 호환성 기록은 이력을 나타낼 뿐, 현재 지원 범위를 의미하지 않습니다.
 

@@ -21,7 +21,7 @@
   <a href="https://github.com/dsh-tauri/deepseek-harness-desktop/releases">
     <img src="https://img.shields.io/github/v/release/dsh-tauri/deepseek-harness-desktop?&label=Release&color=4D6BFE" alt="Release" />
   </a>
-  <img src="https://img.shields.io/badge/DSH-%3E%3D0.3.0--rc.1-4d6bfe" alt="DSH recomendado 0.3.0-rc.1"  />
+  <img src="https://img.shields.io/badge/DSH-%3E%3D0.4.0--rc.1-4d6bfe" alt="DSH mínimo 0.4.0-rc.1"  />
   <img src="https://img.shields.io/github/license/dsh-tauri/deepseek-harness-desktop" alt="MIT License" />
   <br>
   <img src="https://img.shields.io/github/downloads/dsh-tauri/deepseek-harness-desktop/total?&label=downloads&color=4D6BFE" alt="Downloads" />
@@ -88,7 +88,7 @@ El asistente inicial ofrece estos presets comunitarios, y se reabren desde **Con
 | [DSH Market](https://github.com/dsh-market/dsh-market) | Mercado de plugins comunitarios | Opcional |
 | [DSH GenUI](https://github.com/omdsh-dev/dsh-genui) | Renderiza diseños, gráficos, formularios y más en las respuestas | Opcional |
 | [DSH Context](https://github.com/bowenliang123/dsh-context) | Visualización y gestión del contexto | Opcional |
-| [Billion Context](https://github.com/ranxianglei/billion-context) | Compresión de contexto y restauración del historial | Opcional |
+| [DSH Free Search](https://github.com/DDDMUC/dsh-free-search) | Búsqueda web gratuita para DeepSeek Harness con 39 motores integrados (21 sin clave + 18 con clave), enrutamiento automático y conmutación por error, búsqueda de imágenes y académica, interfaz web de configuración y servidor MCP independiente. | Recomendado, no preseleccionado |
 
 Los presets no cuentan como plugins integrados; las versiones disponibles siguen los rangos de compatibilidad con el núcleo declarados en el manifiesto. El perfil predeterminado habilita el mercado oficial de plugins con su índice predeterminado. Pedí presets nuevos o actualizados mediante [Issues](https://github.com/dsh-tauri/deepseek-harness-desktop/issues).
 
@@ -138,7 +138,7 @@ Windows muestra los errores de inicio en un diálogo nativo. Para `STARTUP_LOW_I
 
 | Base actual | Versión |
 | --- | --- |
-| Núcleo mínimo compatible | `0.3.0-rc.1`; solo serie 0.3 y no garantiza compatibilidad con todos los plugins |
+| Núcleo mínimo compatible | `0.4.0-rc.1`; solo serie 0.4 y no garantiza compatibilidad con todos los plugins |
 
 Ya no se declara un «núcleo recomendado» fijo; los bundles sin conexión eligen la última versión estable compatible de [deepseek-harness-pkg](https://github.com/dsh-tauri/deepseek-harness-pkg). Los núcleos anteriores ya no son compatibles. Los registros previos describen hechos históricos, no el soporte actual.
 

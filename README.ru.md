@@ -21,7 +21,7 @@
   <a href="https://github.com/dsh-tauri/deepseek-harness-desktop/releases">
     <img src="https://img.shields.io/github/v/release/dsh-tauri/deepseek-harness-desktop?&label=Release&color=4D6BFE" alt="Релиз" />
   </a>
-  <img src="https://img.shields.io/badge/DSH-%3E%3D0.3.0--rc.1-4d6bfe" alt="Рекомендуемый DSH 0.3.0-rc.1" />
+  <img src="https://img.shields.io/badge/DSH-%3E%3D0.4.0--rc.1-4d6bfe" alt="Минимальный DSH 0.4.0-rc.1" />
   <img src="https://img.shields.io/github/license/dsh-tauri/deepseek-harness-desktop" alt="Лицензия MIT" />
   <br>
   <img src="https://img.shields.io/github/downloads/dsh-tauri/deepseek-harness-desktop/total?&label=downloads&color=4D6BFE" alt="Загрузки" />
@@ -88,7 +88,7 @@
 | [DSH Market](https://github.com/dsh-market/dsh-market) | Магазин плагинов сообщества | Необязательно |
 | [DSH GenUI](https://github.com/omdsh-dev/dsh-genui) | Интерактивные макеты, графики, формы и другое в ответах | Необязательно |
 | [DSH Context](https://github.com/bowenliang123/dsh-context) | Визуализация и управление контекстом | Необязательно |
-| [Billion Context](https://github.com/ranxianglei/billion-context) | Сжатие контекста и восстановление истории | Необязательно |
+| [DSH Free Search](https://github.com/DDDMUC/dsh-free-search) | Бесплатный веб-поиск для DeepSeek Harness: 39 встроенных движков (21 без ключа и 18 с ключом), автоматическая маршрутизация и резервное переключение, поиск изображений и научных статей, веб-интерфейс настроек и автономный MCP-сервер. | Рекомендуется, не выбран |
 
 Пресеты не входят в число встроенных плагинов; доступные версии определяются диапазонами совместимости с ядром из манифеста. Профиль по умолчанию включает официальный магазин плагинов с индексом по умолчанию. Запросите новые или обновлённые пресеты через [Issues](https://github.com/dsh-tauri/deepseek-harness-desktop/issues).
 
@@ -131,7 +131,7 @@ brew install dsh-tauri/desktop/deepseek-harness
 
 | Текущая база | Версия |
 | --- | --- |
-| Минимальная поддерживаемая версия ядра | `0.3.0-rc.1`; поддерживается только ветка 0.3, и это не гарантия совместимости с каждым плагином |
+| Минимальная поддерживаемая версия ядра | `0.4.0-rc.1`; поддерживается только ветка 0.4, и это не гарантия совместимости с каждым плагином |
 
 Фиксированное «рекомендуемое ядро» больше не объявляется; офлайн-пакеты берут последний совместимый стабильный релиз из [deepseek-harness-pkg](https://github.com/dsh-tauri/deepseek-harness-pkg). Более старые ядра больше не поддерживаются. Ранее записанные сведения о совместимости описывают историю, а не текущий диапазон поддержки.
 

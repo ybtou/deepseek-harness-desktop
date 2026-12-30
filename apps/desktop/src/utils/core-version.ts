@@ -1,7 +1,7 @@
 import semver from 'semver'
 
 export const MIN_SUPPORTED_CORE_VERSION = __DSH_MINIMUM_VERSION__
-export const SUPPORTED_CORE_SERIES: ReadonlyArray<readonly [number, number]> = [[0, 3], [0, 4], [0, 5]]
+export const SUPPORTED_CORE_SERIES: ReadonlyArray<readonly [number, number]> = [[0, 4], [0, 5]]
 
 const minimum = semver.parse(MIN_SUPPORTED_CORE_VERSION)
 

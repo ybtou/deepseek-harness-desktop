@@ -21,7 +21,7 @@
   <a href="https://github.com/dsh-tauri/deepseek-harness-desktop/releases">
     <img src="https://img.shields.io/github/v/release/dsh-tauri/deepseek-harness-desktop?&label=Release&color=4D6BFE" alt="Release" />
   </a>
-  <img src="https://img.shields.io/badge/DSH-%3E%3D0.3.0--rc.1-4d6bfe" alt="Minimum DSH 0.3.0-rc.1" />
+  <img src="https://img.shields.io/badge/DSH-%3E%3D0.4.0--rc.1-4d6bfe" alt="Minimum DSH 0.4.0-rc.1" />
   <img src="https://img.shields.io/github/license/dsh-tauri/deepseek-harness-desktop" alt="MIT License" />
   <br>
   <img src="https://img.shields.io/github/downloads/dsh-tauri/deepseek-harness-desktop/total?&label=downloads&color=4D6BFE" alt="Downloads" />
@@ -88,7 +88,7 @@
 | [DSH Market](https://github.com/dsh-market/dsh-market) | 社区插件市场 |
 | [DSH GenUI](https://github.com/omdsh-dev/dsh-genui) | 在回复中渲染布局、图表、表单等交互界面 |
 | [DSH Context](https://github.com/bowenliang123/dsh-context) | 上下文可视化与管理 |
-| [Billion Context](https://github.com/ranxianglei/billion-context) | 上下文压缩与历史恢复 |
+| [DSH Free Search](https://github.com/DDDMUC/dsh-free-search) | 免 API Key 即可使用的联网搜索插件：内置 39 个引擎（21 个免 Key + 18 个 Key 扩展）、自动路由与失败回退、图片/学术检索、可视化设置页与独立 MCP 服务。 |
 
 ## 快速开始
 
@@ -129,7 +129,7 @@ Windows 启动失败时会通过原生对话框显示具体错误。若出现 `S
 
 | 当前基线 | 版本 |
 | --- | --- |
-| 支持的内核最低版本 | `0.3.0-rc.1`，支持 0.3 / 0.4 / 0.5 系列，不保证所有插件兼容 |
+| 支持的内核最低版本 | `0.4.0-rc.1`，支持 0.4 / 0.5 系列（fork 放宽到 0.5），不保证所有插件兼容 |
 
 - 内核与预设选择遵循[资源清单](<./apps/desktop/src-tauri/resources/manifest.jsonc>)及插件声明的版本范围；不保证任意最新上游版本都兼容。核心支持 ASAR 归档（默认）与本地 npm 目录两种格式，可在**配置 → 核心**切换。
 - 正式版默认启用 CLI 集成：Windows / macOS / Linux 自动更新 PATH。需重新打开终端，其他 shell 仍需要手动配置。

@@ -369,7 +369,7 @@ describe('本地核心更新档案安全', () => {
     expect(screen.queryByRole('alertdialog')).toBeNull()
     expect(mocks.toast).toHaveBeenLastCalledWith('Local core version is unsupported', {
       variant: 'warning',
-      description: `This desktop supports only dsh ${series}.x, 0.4.x, 0.5.x, starting from ${minimum}. Install a supported local version before switching back.`,
+      description: `This desktop supports only dsh ${series}.x, 0.5.x, starting from ${minimum}. Install a supported local version before switching back.`,
       timeout: 10_000,
     })
     expectNoCoreOrProfileSwitch()
