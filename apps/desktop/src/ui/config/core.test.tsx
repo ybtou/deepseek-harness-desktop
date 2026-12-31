@@ -780,7 +780,7 @@ describe('同版本核心去重展示与本地可用性', () => {
 
     await waitFor(() => expect(mocks.toast).toHaveBeenCalledWith(enUS['core.local_unsupported_toast'], {
       variant: 'warning',
-      description: enUS['core.local_unsupported_hint'].replace('{{series}}', series).replace('{{version}}', minimum),
+      description: enUS['core.local_unsupported_hint'].replace('{{series}}', `${series}.x, 0.5.x`).replace('{{version}}', minimum),
       timeout: 10_000,
     }))
   })
