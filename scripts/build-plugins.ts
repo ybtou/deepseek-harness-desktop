@@ -3,6 +3,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, realpat
 import { basename, dirname, join, relative, resolve, sep } from 'node:path'
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
+import semver from 'semver'
 import ts from 'typescript'
 
 const REPO_ROOT = resolve(import.meta.dirname, '..')
@@ -228,6 +229,7 @@ function moduleSpecifiers(source: string, optionalRequire?: string, includeDynam
 
 interface PackageManifest {
   name?: string
+  version?: string
   dependencies?: Record<string, string>
   optionalDependencies?: Record<string, string>
   peerDependencies?: Record<string, string>
@@ -891,12 +893,76 @@ function pruneBuildTools(root: string): void {
   }
 }
 
+/**
+ * 删除嵌套在其它包 node_modules 下的随包插件副本。插件加载器按声明该插件的包的
+ * 目录解析名字，嵌套副本会抢在顶层同名插件前被加载；旧版本残留（如旧 dsh-taiwind
+ * 与当前核心不兼容）会让样式引擎无法激活、设置页失去样式。随包插件只保留顶层一份。
+ */
+function pruneShadowedPluginPackages(root: string, pluginNames: readonly string[]): string[] {
+  const pluginSet = new Set(pluginNames)
+  const removed: string[] = []
+  for (const dir of packageDirs(root)) {
+    const manifestPath = join(dir, 'package.json')
+    if (!existsSync(manifestPath))
+      continue
+    const rel = relative(root, dir)
+    if (!rel.split(sep).includes('node_modules'))
+      continue
+    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as PackageManifest
+    if (!manifest.name || !pluginSet.has(manifest.name))
+      continue
+    if (!existsSync(join(root, manifest.name, 'package.json')))
+      continue
+    removed.push(rel)
+    rmSync(dir, { recursive: true, force: true })
+  }
+  return removed
+}
+
+/**
+ * 随包插件在加载器中按 id 唯一解析：所有声明引用必须落到顶层同一份，且版本满足声明范围。
+ * 嵌套旧副本被裁剪后若顶层版本不兼容，必须在构建期失败，避免带病进安装包。
+ */
+function verifyBundledPluginResolution(root: string, index: DeploymentIndex, pluginNames: readonly string[]): void {
+  const plugins = new Set(pluginNames)
+  for (const name of pluginNames) {
+    if (!index.manifests.has(join(root, name)))
+      throw new Error(`PLUGIN_DEPLOY_PLUGIN_MISSING: ${name}`)
+  }
+  for (const dir of index.dirs) {
+    const rel = relative(root, dir)
+    const manifest = index.manifests.get(dir) as PackageManifest
+    if (plugins.has(manifest.name ?? '') && rel.split(sep).includes('node_modules'))
+      throw new Error(`PLUGIN_DEPLOY_SHADOWED_PLUGIN: ${rel}`)
+    const declarations = [manifest.dependencies, manifest.optionalDependencies, manifest.peerDependencies]
+    for (const declaration of declarations) {
+      for (const [name, range] of Object.entries(declaration ?? {})) {
+        if (!plugins.has(name))
+          continue
+        const target = index.resolveFrom(dir, name)
+        if (target === null)
+          continue
+        if (target !== join(root, name))
+          throw new Error(`PLUGIN_DEPLOY_SHADOWED_PLUGIN: ${relative(root, target)} shadows ${name} required by ${rel}`)
+        if (semver.validRange(range) === null)
+          continue
+        const version = index.manifests.get(target)?.version
+        if (typeof version !== 'string' || semver.valid(version) === null)
+          throw new Error(`PLUGIN_DEPLOY_VERSION_INVALID: ${name} has no valid version for ${rel} -> ${range}`)
+        if (!semver.satisfies(version, range))
+          throw new Error(`PLUGIN_DEPLOY_VERSION_MISMATCH: ${rel} -> ${name}@${version} does not satisfy ${range}`)
+      }
+    }
+  }
+}
+
 export function pruneDeployment(root: string, pluginNames: readonly string[]): void {
   for (const subtree of DEAD_SUBTREES) {
     rmSync(join(root, subtree), { recursive: true, force: true })
   }
   pruneForeignLibcBindings(root)
   pruneBuildTools(root)
+  const shadowedPlugins = pruneShadowedPluginPackages(root, pluginNames)
   const specifierCache = new Map<string, string[]>()
   const orphans = pruneOrphanPackages(root, pluginNames, specifierCache)
   const files = pruneNonRuntimeFiles(root, specifierCache)
@@ -905,9 +971,10 @@ export function pruneDeployment(root: string, pluginNames: readonly string[]): v
   }
   removeEmptyDirectories(root)
   const finalIndex = deploymentIndex(root)
+  verifyBundledPluginResolution(root, finalIndex, pluginNames)
   verifyDeployedClosure(root, finalIndex, pluginNames, specifierCache)
   const specifiers = verifyRelativeSpecifiers(root, finalIndex, specifierCache)
-  console.log(`[build:plugins] pruned ${orphans.length} orphan packages and ${files} non-runtime files (${specifiers} relative specifiers verified)`)
+  console.log(`[build:plugins] pruned ${orphans.length} orphan packages, ${shadowedPlugins.length} shadowed plugin copies and ${files} non-runtime files (${specifiers} relative specifiers verified)`)
 }
 
 function main(): void {
