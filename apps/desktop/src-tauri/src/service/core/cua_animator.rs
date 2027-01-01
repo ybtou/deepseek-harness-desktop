@@ -530,10 +530,10 @@ mod tests {
             serde_json::json!({
                 "schema": 1,
                 "package": PACKAGE_NAME,
-                "version": "0.4.1-alpha.1",
+                "version": "0.4.1-alpha.2",
                 "compatiblePluginVersions": [
                     "0.3.0-rc.4", "0.3.0-rc.5", "0.4.0-alpha.1", "0.4.0-alpha.2",
-                    "0.4.0-alpha.3", "0.4.0-rc.1", "0.4.0-rc.2", "0.4.1-alpha.1",
+                    "0.4.0-alpha.3", "0.4.0-rc.1", "0.4.0-rc.2", "0.4.1-alpha.2",
                 ],
                 "targets": { target: { "platform": target.split('-').next().unwrap() } },
             }),
@@ -699,8 +699,8 @@ mod tests {
 
         let animator = BundledAnimator {
             directory: root.path().join("missing-animator-source"),
-            version: "0.4.1-alpha.1".to_string(),
-            compatible_plugin_versions: vec!["0.4.1-alpha.1".to_string()],
+            version: "0.4.1-alpha.2".to_string(),
+            compatible_plugin_versions: vec!["0.4.1-alpha.2".to_string()],
             sha256: "0".repeat(64),
             executable: "dsh-cua-animator.exe".to_string(),
         };
@@ -721,8 +721,8 @@ mod tests {
         fs::write(destination.join("dsh-cua-animator.exe"), "user helper").unwrap();
         let animator = BundledAnimator {
             directory: root.path().join("missing-animator-source"),
-            version: "0.4.1-alpha.1".to_string(),
-            compatible_plugin_versions: vec!["0.4.1-alpha.1".to_string()],
+            version: "0.4.1-alpha.2".to_string(),
+            compatible_plugin_versions: vec!["0.4.1-alpha.2".to_string()],
             sha256: "0".repeat(64),
             executable: "dsh-cua-animator.exe".to_string(),
         };
@@ -833,7 +833,7 @@ mod tests {
             "0.4.0-alpha.3",
             "0.4.0-rc.1",
             "0.4.0-rc.2",
-            "0.4.1-alpha.1",
+            "0.4.1-alpha.2",
         ] {
             let root = tempfile::tempdir().unwrap();
             let (core, resources) =
@@ -843,7 +843,7 @@ mod tests {
             assert_eq!(report.synced, 1, "{version}: {report:?}");
             assert!(report.diagnostics.is_empty(), "{version}: {report:?}");
         }
-        for version in ["0.3.0-rc.3", "0.3.0-rc.6", "0.4.1-alpha.2", "0.5.0-rc.1"] {
+        for version in ["0.3.0-rc.3", "0.3.0-rc.6", "0.4.1-alpha.3", "0.5.0-rc.1"] {
             let root = tempfile::tempdir().unwrap();
             let (core, resources) =
                 fixture(root.path(), "win32-x64", "dsh-cua-animator.exe", version);

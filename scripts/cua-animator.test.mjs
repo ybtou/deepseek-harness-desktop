@@ -250,12 +250,12 @@ describe('verifyCoreCompatibility', () => {
     expect(verifyCoreCompatibility(archive)).toEqual({ package: CUA_ANIMATOR_PACKAGE, version: CUA_ANIMATOR_VERSION })
     expect(readAsarJson(archive, member).version).toBe(CUA_ANIMATOR_VERSION)
 
-    for (const version of ['0.3.0-rc.4', '0.3.0-rc.5', '0.4.0-rc.2', '0.4.1-alpha.1']) {
+    for (const version of ['0.3.0-rc.4', '0.3.0-rc.5', '0.4.0-rc.2', '0.4.1-alpha.1', '0.4.1-alpha.2']) {
       writeAsar(archive, member, { name: CUA_ANIMATOR_PACKAGE, version })
       expect(verifyCoreCompatibility(archive)).toEqual({ package: CUA_ANIMATOR_PACKAGE, version })
     }
 
-    for (const version of ['0.3.0-rc.6', '0.4.1-alpha.2', '0.5.0-rc.1']) {
+    for (const version of ['0.3.0-rc.6', '0.4.1-alpha.3', '0.5.0-rc.1']) {
       writeAsar(archive, member, { name: CUA_ANIMATOR_PACKAGE, version })
       expect(() => verifyCoreCompatibility(archive)).toThrow(/compatible only with/)
     }

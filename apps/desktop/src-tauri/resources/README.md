@@ -164,12 +164,12 @@ the offline bundle only removes first-launch dependency downloads.
 
 Windows and macOS installers carry the native animator for the official
 `@deepseek-ai/dsh-cua-animations` Host plugin. The build pins
-`@deepseek-ai/dsh-cua-animations@0.4.1-alpha.1` from upstream tag
-`dsh-v0.4.1-alpha.1` (commit `c66d0951286d8351e85186dc50d660ae2703ba4c`). The
-generated animator is recorded as `0.4.1-alpha.1`; its manifest explicitly allows
+`@deepseek-ai/dsh-cua-animations@0.4.1-alpha.2` from upstream tag
+`dsh-v0.4.1-alpha.2` (commit `361c7c02f1cdfd9afb63042cbbdf7f909d127754`). The
+generated animator is recorded as `0.4.1-alpha.2`; its manifest explicitly allows
 the `0.3.0-rc.4` and `0.3.0-rc.5` plugin versions plus `0.4.0-alpha.1`,
 `0.4.0-alpha.2`, `0.4.0-alpha.3`, `0.4.0-rc.1`, `0.4.0-rc.2` and
-`0.4.1-alpha.1`. The 0.4 animator accepts the older 0.3 plugin messages, while
+`0.4.1-alpha.1` and `0.4.1-alpha.2`. The 0.4 animator accepts the older 0.3 plugin messages, while
 the 0.3.0-rc.5 animator does not understand the `hint` instruction that every
 0.4 plugin sends; all 0.4 pre-releases share the same plugin protocol. `scripts/cua-animator.mjs build` downloads
 the official npm tarball after verifying its SHA-512 integrity, runs the

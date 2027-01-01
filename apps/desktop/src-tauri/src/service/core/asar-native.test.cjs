@@ -16,8 +16,8 @@ const register = require('./asar-native.cjs')
 const scratch = path.resolve('.temp/native-probe')
 fs.mkdirSync(scratch, { recursive: true })
 
-const ANIMATOR_VERSION = '0.4.1-alpha.1'
-const ANIMATOR_PLUGIN_VERSIONS = ['0.3.0-rc.4', '0.3.0-rc.5', '0.4.0-alpha.1', '0.4.0-alpha.2', '0.4.0-alpha.3', '0.4.0-rc.1', '0.4.0-rc.2', '0.4.1-alpha.1']
+const ANIMATOR_VERSION = '0.4.1-alpha.2'
+const ANIMATOR_PLUGIN_VERSIONS = ['0.3.0-rc.4', '0.3.0-rc.5', '0.4.0-alpha.1', '0.4.0-alpha.2', '0.4.0-alpha.3', '0.4.0-rc.1', '0.4.0-rc.2', '0.4.1-alpha.2']
 
 function animatorFixture(t, { platform = 'win32', pluginVersion = '0.3.0-rc.4', resourceVersion = ANIMATOR_VERSION, compatiblePluginVersions = [...ANIMATOR_PLUGIN_VERSIONS], corrupt = false, missing = false } = {}) {
   runtimeVariant(t, platform, '44.7.0')
@@ -46,8 +46,8 @@ function animatorFixture(t, { platform = 'win32', pluginVersion = '0.3.0-rc.4', 
       schema: 1,
       package: '@deepseek-ai/dsh-cua-animations',
       version: resourceVersion,
-      upstreamTag: 'dsh-v0.4.1-alpha.1',
-      upstreamCommit: 'c66d0951286d8351e85186dc50d660ae2703ba4c',
+      upstreamTag: 'dsh-v0.4.1-alpha.2',
+      upstreamCommit: '361c7c02f1cdfd9afb63042cbbdf7f909d127754',
       compatiblePluginVersions,
       targets: { [target]: { platform, arch: process.arch, entry: executableName } },
     }))
@@ -87,8 +87,8 @@ function writeAnimationPlugin(f, version = '0.3.0-rc.4', type = 'commonjs') {
     type === 'module' ? 'export const directory = import.meta.url' : 'module.exports = __dirname')
 }
 
-for (const pluginVersion of ['0.3.0-rc.4', '0.3.0-rc.5', '0.4.0-rc.2', '0.4.1-alpha.1']) {
-  test(`official animation package ${pluginVersion} is materialized with the bundled 0.4.1-alpha.1 animator beside it`, (t) => {
+for (const pluginVersion of ['0.3.0-rc.4', '0.3.0-rc.5', '0.4.0-rc.2', '0.4.1-alpha.2']) {
+  test(`official animation package ${pluginVersion} is materialized with the bundled 0.4.1-alpha.2 animator beside it`, (t) => {
     const f = animatorFixture(t, { pluginVersion })
     writeAnimationPlugin(f, pluginVersion)
     const directory = f.load('@deepseek-ai/dsh-cua-animations')
@@ -201,7 +201,7 @@ for (const [label, options, pattern] of [
   ['corrupted executable', { corrupt: true }, /CUA_ANIMATOR_RESOURCE_INVALID/],
   ['invalid compatibility manifest', { compatiblePluginVersions: null }, /CUA_ANIMATOR_RESOURCE_INVALID/],
   ['plugin version 0.3.0-rc.6 mismatch', { pluginVersion: '0.3.0-rc.6' }, /CUA_ANIMATOR_VERSION_MISMATCH/],
-  ['plugin version 0.4.1-alpha.2 mismatch', { pluginVersion: '0.4.1-alpha.2' }, /CUA_ANIMATOR_VERSION_MISMATCH/],
+  ['plugin version 0.4.1-alpha.3 mismatch', { pluginVersion: '0.4.1-alpha.3' }, /CUA_ANIMATOR_VERSION_MISMATCH/],
   ['plugin version 0.5.0-rc.1 mismatch', { pluginVersion: '0.5.0-rc.1' }, /CUA_ANIMATOR_VERSION_MISMATCH/],
 ]) {
   test(`${label} logs a diagnostic and leaves the plugin loadable without overlays`, (t) => {

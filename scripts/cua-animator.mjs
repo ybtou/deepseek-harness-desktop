@@ -22,14 +22,14 @@ import process from 'node:process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 export const CUA_ANIMATOR_PACKAGE = '@deepseek-ai/dsh-cua-animations'
-// 0.4.1-alpha.1 的 animator 协议向后兼容 0.3.0-rc.4/rc.5 插件（新增的 hint/configure 字段均为可选），
-// 而 0.4.0-alpha.1 起的插件协议与 0.4.1-alpha.1 完全一致；0.3.0-rc.5 的旧 animator 不认识 0.4 插件的
-// hint 指令，因此这里统一改用 0.4.1-alpha.1 的原生 animator，并列出已验证的插件版本。
-export const CUA_ANIMATOR_VERSION = '0.4.1-alpha.1'
-export const CUA_ANIMATOR_UPSTREAM_TAG = 'dsh-v0.4.1-alpha.1'
-export const CUA_ANIMATOR_UPSTREAM_COMMIT = 'c66d0951286d8351e85186dc50d660ae2703ba4c'
-export const CUA_ANIMATOR_TARBALL = 'https://registry.npmjs.org/@deepseek-ai/dsh-cua-animations/-/dsh-cua-animations-0.4.1-alpha.1.tgz'
-export const CUA_ANIMATOR_INTEGRITY = 'sha512-Ao2UhKPU6Lk8MdNVKOThTEfJo+WsXzhKX6u+6413KxMrzqoJfMEp1iftLxYIPJv9SyLQCeRpL9NrtBI5Wd5/WA=='
+// 0.4.1-alpha.2 的 animator 协议向后兼容 0.3.0-rc.4/rc.5 插件（新增的 hint/configure 字段均为可选），
+// 而 0.4.0-alpha.1 起的插件协议与 0.4.1-alpha.2 完全一致；0.3.0-rc.5 的旧 animator 不认识 0.4 插件的
+// hint 指令，因此这里统一改用 0.4.1-alpha.2 的原生 animator，并列出已验证的插件版本。
+export const CUA_ANIMATOR_VERSION = '0.4.1-alpha.2'
+export const CUA_ANIMATOR_UPSTREAM_TAG = 'dsh-v0.4.1-alpha.2'
+export const CUA_ANIMATOR_UPSTREAM_COMMIT = '361c7c02f1cdfd9afb63042cbbdf7f909d127754'
+export const CUA_ANIMATOR_TARBALL = 'https://registry.npmjs.org/@deepseek-ai/dsh-cua-animations/-/dsh-cua-animations-0.4.1-alpha.2.tgz'
+export const CUA_ANIMATOR_INTEGRITY = 'sha512-dHhNMS0qYcRtxRNozWiLb9MgPaR+Y8LjbwFnne7owwC70ZxZrZlSrekJP/NvThRBoAxPF/2PekwQTX65Y6gjGg=='
 export const CUA_ANIMATOR_PLUGIN_VERSIONS = [
   '0.3.0-rc.4',
   '0.3.0-rc.5',
@@ -39,6 +39,7 @@ export const CUA_ANIMATOR_PLUGIN_VERSIONS = [
   '0.4.0-rc.1',
   '0.4.0-rc.2',
   '0.4.1-alpha.1',
+  '0.4.1-alpha.2',
 ]
 
 export const CUA_ANIMATOR_TARGETS = {
