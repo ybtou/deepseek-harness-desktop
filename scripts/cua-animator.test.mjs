@@ -214,7 +214,7 @@ describe('verifyAnimatorResources', () => {
     const root = scratch()
     writeResources(root)
     const manifest = JSON.parse(readFileSync(path.join(root, MANIFEST_FILE), 'utf8'))
-    manifest.compatiblePluginVersions = [...CUA_ANIMATOR_PLUGIN_VERSIONS, '0.4.1-alpha.2']
+    manifest.compatiblePluginVersions = [...CUA_ANIMATOR_PLUGIN_VERSIONS, '0.4.1-alpha.3']
     writeFileSync(path.join(root, MANIFEST_FILE), JSON.stringify(manifest))
     expect(() => verifyAnimatorResources(root, 'win32', 'x64')).toThrow(/compatible plugin versions/)
   })
