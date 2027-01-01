@@ -758,7 +758,7 @@ mod tests {
 
         write_json(
             &plugin.join("package.json"),
-            serde_json::json!({ "name": PACKAGE_NAME, "version": "0.4.1-alpha.2" }),
+            serde_json::json!({ "name": PACKAGE_NAME, "version": "0.4.1-alpha.3" }),
         );
         let report =
             sync_cua_animator_for_package_at(&dsh, &resources, "win32-x64", "dsh-cua-animator.exe");
